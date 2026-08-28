@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<!-- saved from url=(0105)file:///C:/Users/Raphael%20castillo/Documents/Codex/2026-08-27/l/outputs/rice-drying-storage-advisor.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rice Drying and Storage Advisor</title>
+  <style>
+    :root {
+      --ink: #17291e;
+      --forest: #1d5637;
+      --leaf: #4f8f54;
+      --lime: #b8d46b;
+      --rice: #fff9e9;
+      --sand: #f0e0b9;
+      --gold: #d69b31;
+      --red: #bd3f32;
+      --blue: #24708e;
+      --muted: #65756c;
+      --line: #dce5d7;
+      --white: #ffffff;
+      --shadow: 0 20px 50px rgba(23, 41, 30, .13);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font: 16px/1.45 Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top right, rgba(184, 212, 107, .35), transparent 27rem),
+        linear-gradient(150deg, #f8f5ea 0%, #eef4e8 100%);
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      padding: 42px 24px 76px;
+      color: #fff;
+      background: linear-gradient(118deg, #123a27, #277247);
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      right: -85px;
+      bottom: -95px;
+      width: 350px;
+      height: 350px;
+      border: 42px solid rgba(184, 212, 107, .22);
+      border-radius: 50%;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 7px 12px;
+      border: 1px solid rgba(255, 255, 255, .3);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .12);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: 15px 0 9px;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.08;
+    }
+
+    .hero p { max-width: 690px; margin: 0; color: rgba(255, 255, 255, .88); font-size: 1.08rem; }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: -36px auto 45px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .app-shell {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .7);
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .intro {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, #f9fced, #fffaf0);
+    }
+
+    .intro-icon {
+      display: grid;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--forest);
+      color: white;
+      font-size: 1.35rem;
+    }
+
+    .intro h2 { margin: 0 0 3px; font-size: 1.2rem; }
+    .intro p { margin: 0; color: var(--muted); }
+
+    .content { padding: 28px; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      color: var(--forest);
+      font-size: .95rem;
+      font-weight: 800;
+      letter-spacing: .055em;
+      text-transform: uppercase;
+    }
+
+    .section-title::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      content: "";
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 29px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.wide { grid-column: span 2; }
+
+    label { color: #264934; font-size: .9rem; font-weight: 700; }
+    .hint { color: var(--muted); font-size: .76rem; }
+
+    input, select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #cfdccd;
+      border-radius: 10px;
+      outline: none;
+      color: var(--ink);
+      background: #fff;
+      font: inherit;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--leaf);
+      box-shadow: 0 0 0 4px rgba(79, 143, 84, .13);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    button {
+      min-height: 46px;
+      padding: 11px 17px;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      font: 700 .95rem Arial, Helvetica, sans-serif;
+      transition: transform .15s, filter .2s;
+    }
+
+    button:hover { transform: translateY(-1px); filter: brightness(.98); }
+    .primary { flex: 1; min-width: 235px; color: white; background: var(--forest); }
+    .secondary { color: var(--forest); background: #eaf3e7; }
+
+    .result {
+      display: none;
+      margin-top: 30px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      animation: rise .35s ease;
+    }
+
+    .result.show { display: block; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .risk-header { padding: 24px 26px; color: white; }
+    .risk-header.low { background: linear-gradient(120deg, #28784c, #57a65b); }
+    .risk-header.medium { background: linear-gradient(120deg, #a06b1b, #d49a32); }
+    .risk-header.high { background: linear-gradient(120deg, #aa5522, #dc8331); }
+    .risk-header.critical { background: linear-gradient(120deg, #8a2d27, #c14737); }
+
+    .risk-kicker { opacity: .85; font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .risk-header h3 { margin: 4px 0 4px; font-size: clamp(1.45rem, 3vw, 2rem); }
+    .risk-header p { margin: 0; opacity: .93; }
+
+    .result-body { padding: 25px 26px 28px; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+      margin-bottom: 20px;
+    }
+
+    .metric {
+      padding: 15px;
+      border: 1px solid #e0e9dd;
+      border-radius: 12px;
+      background: #fbfdf9;
+    }
+
+    .metric span { display: block; margin-bottom: 5px; color: var(--muted); font-size: .78rem; }
+    .metric strong { color: var(--forest); font-size: 1.12rem; }
+
+    .advice-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 16px; }
+
+    .advice {
+      padding: 19px;
+      border-radius: 13px;
+      background: #f1f7ee;
+      border-left: 4px solid var(--leaf);
+    }
+
+    .advice.weather { background: #eef6fa; border-left-color: var(--blue); }
+    .advice h4 { margin: 0 0 7px; color: var(--forest); font-size: .95rem; }
+    .advice.weather h4 { color: #215b72; }
+    .advice p { margin: 0; color: #3c5144; }
+
+    .climate-note {
+      margin-top: 17px;
+      padding: 15px 17px;
+      border-radius: 10px;
+      background: var(--rice);
+      border: 1px solid var(--sand);
+      color: #6e5526;
+      font-size: .9rem;
+    }
+
+    .bottom-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+      margin-top: 20px;
+    }
+
+    .disclaimer { max-width: 720px; color: var(--muted); font-size: .8rem; }
+    .copy-status { min-height: 1.2em; margin-top: 4px; color: var(--forest); font-size: .82rem; font-weight: 700; }
+
+    details {
+      margin: 28px 28px 0;
+      padding: 0 0 26px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    summary { color: var(--forest); cursor: pointer; font-weight: 700; }
+    details p { margin: 10px 0 0; }
+
+    footer { width: min(1120px, calc(100% - 32px)); margin: 0 auto 30px; color: #607167; font-size: .82rem; text-align: center; }
+
+    @media (max-width: 760px) {
+      header { padding-top: 33px; }
+      .content, .intro { padding: 20px; }
+      .form-grid { grid-template-columns: 1fr; gap: 15px; }
+      .field.wide { grid-column: auto; }
+      .metrics, .advice-grid { grid-template-columns: 1fr; }
+      .result-body { padding: 20px; }
+      .risk-header { padding: 20px; }
+      .bottom-row { align-items: stretch; flex-direction: column; }
+      .bottom-row .secondary { width: 100%; }
+      details { margin: 24px 20px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div class="eyebrow">Philippine postharvest planning</div>
+      <h1>Rice Drying and Storage Advisor</h1>
+      <p>Assess drying urgency, storage risk, and weather-aware handling for freshly harvested palay.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="app-shell">
+      <div class="intro">
+        <div class="intro-icon">🌾</div>
+        <div>
+          <h2>Make a field-informed decision</h2>
+          <p>Enter the measured grain and weather conditions. The adviser uses the selected Philippine climate pattern as context, but prioritizes actual moisture and rainfall inputs.</p>
+        </div>
+      </div>
+
+      <div class="content">
+        <h3 class="section-title">Location and climate context</h3>
+        <div class="form-grid">
+          <div class="field wide">
+            <label for="location">Farm location</label>
+            <input id="location" type="text" placeholder="e.g., Indang, Cavite">
+            <span class="hint">Use the municipality or province for your report and data source.</span>
+          </div>
+          <div class="field">
+            <label for="assessmentDate">Assessment date</label>
+            <input id="assessmentDate" type="date">
+          </div>
+          <div class="field">
+            <label for="climateType">PAGASA climate pattern</label>
+            <select id="climateType">
+              <option value="">Select climate type</option>
+              <option value="I">Type I - distinct wet and dry seasons</option>
+              <option value="II">Type II - no true dry season</option>
+              <option value="III">Type III - short dry period</option>
+              <option value="IV">Type IV - rainfall through the year</option>
+            </select>
+            <span class="hint">Choose according to PAGASA's climate-type map.</span>
+          </div>
+          <div class="field">
+            <label for="recentRain">Rainfall, past 3 days (mm)</label>
+            <input id="recentRain" type="number" min="0" step="0.1" value="0">
+          </div>
+          <div class="field">
+            <label for="forecastRain">Rain forecast, next 48 hours (mm)</label>
+            <input id="forecastRain" type="number" min="0" step="0.1" value="0">
+          </div>
+          <div class="field">
+            <label for="relativeHumidity">Current relative humidity (%)</label>
+            <input id="relativeHumidity" type="number" min="0" max="100" step="1" placeholder="e.g., 75">
+          </div>
+        </div>
+
+        <h3 class="section-title">Grain and storage conditions</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="moisture">Measured grain moisture content (%)</label>
+            <input id="moisture" type="number" min="0" max="40" step="0.1" placeholder="e.g., 18">
+            <span class="hint">Use a moisture-meter reading where possible.</span>
+          </div>
+          <div class="field">
+            <label for="hoursSinceHarvest">Hours since harvest</label>
+            <input id="hoursSinceHarvest" type="number" min="0" max="120" step="1" placeholder="e.g., 8">
+          </div>
+          <div class="field">
+            <label for="batchMass">Batch mass (kg)</label>
+            <input id="batchMass" type="number" min="1" step="1" placeholder="e.g., 1000">
+          </div>
+          <div class="field">
+            <label for="storageDays">Planned storage duration (days)</label>
+            <input id="storageDays" type="number" min="1" max="365" step="1" placeholder="e.g., 30">
+          </div>
+          <div class="field">
+            <label for="storageTemperature">Storage temperature (°C)</label>
+            <input id="storageTemperature" type="number" min="0" max="55" step="0.1" placeholder="e.g., 29">
+          </div>
+          <div class="field">
+            <label for="storageMethod">Storage method</label>
+            <select id="storageMethod">
+              <option value="">Select storage method</option>
+              <option value="warehouse">Bagged in enclosed warehouse</option>
+              <option value="tarpaulin">Bagged with tarpaulin cover</option>
+              <option value="hermetic">Hermetic / sealed storage</option>
+              <option value="temporary">Temporary open or uncovered holding</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" type="button" onclick="assessBatch()">Generate Storage Advice</button>
+          <button class="secondary" type="button" onclick="resetForm()">Clear Inputs</button>
+        </div>
+
+        <section class="result" id="result" aria-live="polite">
+          <div class="risk-header medium" id="riskHeader">
+            <div class="risk-kicker">Postharvest handling recommendation</div>
+            <h3 id="decision">Plan Drying Soon</h3>
+            <p id="summary">The grain is close to, but still above, the 14% target for safe storage.</p>
+          </div>
+          <div class="result-body">
+            <div class="metrics">
+              <div class="metric"><span>Target storage moisture</span><strong>14% or lower</strong></div>
+              <div class="metric"><span>Estimated water to remove</span><strong id="waterRemoval">27.9 kg</strong></div>
+              <div class="metric"><span>Storage risk level</span><strong id="riskLevel">Medium</strong></div>
+            </div>
+            <div class="advice-grid">
+              <div class="advice">
+                <h4>Recommended handling</h4>
+                <p id="handlingAdvice">Arrange drying before extended storage. Short holding may be possible only with close inspection, clean containers, and protection from rain.</p>
+              </div>
+              <div class="advice weather">
+                <h4>Weather and drying advice</h4>
+                <p id="weatherAdvice">Rainfall or very humid conditions are likely in the next 48 hours. Avoid uncovered solar drying. Use a protected drying floor, covered facility, or mechanical drying option, and keep bags off wet surfaces.</p>
+              </div>
+            </div>
+            <div class="climate-note" id="climateNote">Location: Davao City, Davao del Sur. National seasonal context: rainy season (June-November). Type IV context: rainfall is more evenly distributed throughout the year. Treat actual humidity and rain forecast as more important than the calendar.</div>
+            <div class="bottom-row">
+              <div>
+                <div class="disclaimer">This is a rule-based academic prototype, not a replacement for a calibrated moisture-meter reading, official local forecast, or postharvest specialist advice. Use measured conditions and protect wet grain from rain and heat build-up.</div>
+                <div class="copy-status" id="copyStatus"></div>
+              </div>
+              <button class="secondary" type="button" onclick="copySummary()">Copy Report Summary</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <details>
+        <summary>How this prototype makes its recommendation</summary>
+        <p>It treats measured grain moisture as the main storage-safety factor. The tool uses 14% moisture content as the storage target and estimates the water that must be removed from the batch to reach that target. Recent and forecast rainfall, humidity, and the Philippine climate context determine whether solar drying is sensible or protected/mechanical drying is safer. It does not claim to provide a live weather forecast.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>Built for AB Engineering laboratory demonstration - Rice drying and storage decision support.</footer>
+
+  <script>
+    const dateInput = document.getElementById("assessmentDate");
+    dateInput.value = new Date().toISOString().slice(0, 10);
+
+    function value(id) {
+      return parseFloat(document.getElementById(id).value);
+    }
+
+    function climateContext(type, date) {
+      const month = date.getMonth() + 1;
+      const nationalSeason = month >= 6 && month <= 11
+        ? "National seasonal context: rainy season (June-November)."
+        : "National seasonal context: dry season (December-May).";
+
+      const contexts = {
+        I: "Type I context: the location normally has distinct wet and dry seasons. Use the local rainfall and forecast because monsoon breaks and storms can still occur.",
+        II: "Type II context: there is no true dry season; wet conditions are especially pronounced around November to February. Do not rely on the national dry-season label alone.",
+        III: "Type III context: there is only a short drier period, generally around February to April. Confirm local conditions before choosing solar drying.",
+        IV: "Type IV context: rainfall is more evenly distributed throughout the year. Treat actual humidity and rain forecast as more important than the calendar."
+      };
+      return nationalSeason + " " + contexts[type];
+    }
+
+    function waterToRemove(batchKg, moisture) {
+      if (moisture <= 14) return 0;
+      const dryMatter = batchKg * (1 - moisture / 100);
+      const targetTotalMass = dryMatter / 0.86;
+      return Math.max(0, batchKg - targetTotalMass);
+    }
+
+    function assessBatch() {
+      const location = document.getElementById("location").value.trim();
+      const climateType = document.getElementById("climateType").value;
+      const dateValue = document.getElementById("assessmentDate").value;
+      const recentRain = value("recentRain");
+      const forecastRain = value("forecastRain");
+      const humidity = value("relativeHumidity");
+      const moisture = value("moisture");
+      const hours = value("hoursSinceHarvest");
+      const batch = value("batchMass");
+      const storageDays = value("storageDays");
+      const temperature = value("storageTemperature");
+      const storageMethod = document.getElementById("storageMethod").value;
+
+      const requiredNumbers = [recentRain, forecastRain, humidity, moisture, hours, batch, storageDays, temperature];
+      if (!location || !climateType || !dateValue || !storageMethod || requiredNumbers.some(Number.isNaN)) {
+        alert("Please complete every field with a valid value.");
+        return;
+      }
+
+      let level = "Low";
+      let decision = "Safe to Store Briefly";
+      let summary = "The measured moisture content is at or below the 14% storage target.";
+      let handling = "Keep the grain clean, dry, and protected from rewetting. Inspect the bags and storage area regularly during the planned storage period.";
+
+      if (moisture > 18 || (moisture > 16 && hours > 12)) {
+        level = "Critical";
+        decision = "Dry Immediately";
+        summary = "High moisture and handling time create a high risk of heating, mold development, and quality loss.";
+        handling = "Do not place this grain into long-term storage. Move it to a protected drying area or suitable mechanical dryer as soon as possible. Avoid piling wet grain in closed bags.";
+      } else if (moisture > 16 || (moisture > 14 && hours > 12)) {
+        level = "High";
+        decision = "Dry Before Storage";
+        summary = "The grain is above the 14% target or has remained wet long enough to raise storage risk.";
+        handling = "Prioritize drying before warehouse storage. Keep the batch protected and spread or handle it to reduce heat build-up while drying is arranged.";
+      } else if (moisture > 14) {
+        level = "Medium";
+        decision = "Plan Drying Soon";
+        summary = "The grain is close to, but still above, the 14% target for safe storage.";
+        handling = "Arrange drying before extended storage. Short holding may be possible only with close inspection, clean containers, and protection from rain.";
+      }
+
+      if (moisture <= 14 && (humidity > 75 || temperature > 32 || storageMethod === "temporary" || (storageDays > 30 && storageMethod !== "hermetic"))) {
+        level = "Medium";
+        decision = "Store with Extra Monitoring";
+        summary = "Moisture is within the target, but the planned storage conditions can encourage rewetting or quality loss.";
+        handling = "Use a dry, enclosed storage area, keep bags off direct moisture, and inspect frequently. Improve packaging or shorten the storage period if conditions stay hot and humid.";
+      }
+
+      let weatherAdvice = "";
+      if (forecastRain >= 15 || (forecastRain >= 8 && humidity >= 80)) {
+        weatherAdvice = "Rainfall or very humid conditions are likely in the next 48 hours. Avoid uncovered solar drying. Use a protected drying floor, covered facility, or mechanical drying option, and keep bags off wet surfaces.";
+      } else if (forecastRain >= 5 || humidity >= 75) {
+        weatherAdvice = "Conditions may interrupt solar drying. If you use sun drying, prepare covers and move grain under shelter immediately if rain begins. Recheck moisture before storage.";
+      } else {
+        weatherAdvice = "Forecast rain is limited and humidity is comparatively lower. Conditions may be suitable for monitored solar drying, provided the drying surface is clean and grain is protected from sudden showers.";
+      }
+
+      if (recentRain >= 20) {
+        weatherAdvice += " Recent rainfall is high, so keep the working and storage surfaces dry to prevent rewetting.";
+      }
+
+      const removal = waterToRemove(batch, moisture);
+      document.getElementById("decision").textContent = decision;
+      document.getElementById("summary").textContent = summary;
+      document.getElementById("waterRemoval").textContent = removal.toLocaleString(undefined, { maximumFractionDigits: 1 }) + " kg";
+      document.getElementById("riskLevel").textContent = level;
+      document.getElementById("handlingAdvice").textContent = handling;
+      document.getElementById("weatherAdvice").textContent = weatherAdvice;
+      document.getElementById("climateNote").textContent = "Location: " + location + ". " + climateContext(climateType, new Date(dateValue + "T00:00:00"));
+
+      const header = document.getElementById("riskHeader");
+      header.className = "risk-header " + level.toLowerCase();
+      const result = document.getElementById("result");
+      result.classList.add("show");
+      document.getElementById("copyStatus").textContent = "";
+      result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function copySummary() {
+      const decision = document.getElementById("decision").textContent;
+      const risk = document.getElementById("riskLevel").textContent;
+      const removal = document.getElementById("waterRemoval").textContent;
+      const handling = document.getElementById("handlingAdvice").textContent;
+      const weather = document.getElementById("weatherAdvice").textContent;
+      const climate = document.getElementById("climateNote").textContent;
+      const text = "Rice Drying and Storage Advisor\\nRecommendation: " + decision + "\\nRisk level: " + risk + "\\nEstimated water to remove: " + removal + "\\nHandling: " + handling + "\\nWeather advice: " + weather + "\\nClimate context: " + climate;
+
+      navigator.clipboard.writeText(text).then(
+        () => document.getElementById("copyStatus").textContent = "Summary copied - ready to paste into your report.",
+        () => document.getElementById("copyStatus").textContent = "Copy did not work in this browser. You can still select the result text manually."
+      );
+    }
+
+    function resetForm() {
+      document.querySelectorAll("input:not([type=date])").forEach(input => input.value = "");
+      document.getElementById("recentRain").value = "0";
+      document.getElementById("forecastRain").value = "0";
+      document.querySelectorAll("select").forEach(select => select.value = "");
+      dateInput.value = new Date().toISOString().slice(0, 10);
+      document.getElementById("result").classList.remove("show");
+      document.getElementById("copyStatus").textContent = "";
+    }
+  </script>
+
+
+</body></html>
